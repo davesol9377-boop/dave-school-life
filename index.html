@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dave School Life — KG-1 hanga Kutaa 8</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --green: #15803d;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe2ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 82px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 2px 0 0; font-size: 12px; opacity: 0.92; }
+    .vip-btn {
+      background: var(--green);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    main { max-width: 840px; margin: 16px auto; padding: 0 12px; }
+    section { display: none; }
+    section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    h2, h3 { margin-top: 0; }
+    label { display: block; font-weight: 600; margin: 10px 0 5px; font-size: 14px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    button.secondary { background: #334155; }
+    button.green { background: var(--green); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+    .item-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #f8fafc;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .msg { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--green); }
+    .err { color: #b91c1c; }
+    code {
+      background: #eef2ff;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 10px;
+      margin-top: 10px;
+      background: #0f172a;
+    }
+    .option-label {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-weight: 500;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .option-label input { width: auto; }
+    nav.bottom {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 25;
+    }
+    nav.bottom button {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 0;
+      padding: 10px 2px;
+      font-size: 12px;
+    }
+    nav.bottom button.active {
+      color: var(--primary);
+      border-top: 3px solid var(--primary);
+      font-weight: 700;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Dave School Life</h1>
+      <p>KG-1 hanga Kutaa 8 • Barnoota, Gaaffii, Viidiyoo &amp; Qabxii</p>
+    </div>
+    <button type="button" class="vip-btn" onclick="switchTab('vip')">VIP / Kafaltii</button>
+  </header>
+
+  <main>
+    <!-- 1. BARNOOTA -->
+    <section id="tab-lessons" class="active">
+      <div class="card">
+        <h2>Barnoota Gabaabaa</h2>
+        <p class="muted">Kutaa fi gosa barnootaa filachuun barnoota dubbisaa.</p>
+        <label for="lsFilterGrade">Kutaa</label>
+        <select id="lsFilterGrade" onchange="renderLessons()"></select>
+        <label for="lsFilterSubject">Gosa Barnootaa</label>
+        <select id="lsFilterSubject" onchange="renderLessons()"></select>
+        <div id="lessonsList"></div>
+      </div>
+    </section>
+
+    <!-- 2. GAAFFII (QUIZ) -->
+    <section id="tab-quiz">
+      <div class="card">
+        <h2>Gaaffii Shaakalaa (Quiz)</h2>
+        <p class="muted">Kutaa filadhuutii deebii sirrii erga filattee booda <strong>Qabxii Gaaffii Ilaali</strong> tuqi.</p>
+        <label for="qzFilterGrade">Kutaa</label>
+        <select id="qzFilterGrade" onchange="renderQuiz()"></select>
+        <div id="quizList"></div>
+        <div class="row">
+          <button type="button" class="green" onclick="gradeQuiz()">Qabxii Gaaffii Ilaali</button>
+          <button type="button" class="secondary" onclick="resetQuiz()">Deebii Haqii</button>
+        </div>
+        <div id="quizResult" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- 3. VIIDIYOOWWAN -->
+    <section id="tab-videos">
+      <div class="card">
+        <h2>Viidiyoowwan Barnootaa</h2>
+        <p class="muted">Kutaa filachuun viidiyoo barnootaa ilaalaa.</p>
+        <label for="vdFilterGrade">Kutaa</label>
+        <select id="vdFilterGrade" onchange="renderVideos()"></select>
+        <div id="videosList"></div>
+      </div>
+    </section>
+
+    <!-- 4. QABXII -->
+    <section id="tab-grades">
+      <div class="card">
+        <h2>Qabxii Barataa Barbaadi</h2>
+        <label for="searchCode">Koodii Barataa ykn Maqaa</label>
+        <input id="searchCode" type="text" placeholder="Fakkeenya: BB-4821 ykn Abdii Kamaal" oninput="renderStudents()" />
+        <div class="row">
+          <button type="button" onclick="syncGradesFromSheet()">Sheet Waliin Wal Qabsiisi (Sync)</button>
+          <span id="syncStatus" class="msg"></span>
+        </div>
+        <div id="studentsList"></div>
+      </div>
+    </section>
+
+    <!-- 5. FE'UU -->
+    <section id="tab-admin">
+      <div id="pinGate" class="card">
+        <h2>Seensa Barsiisaa (PIN)</h2>
+        <p class="muted">Qabxii, barnoota, gaaffii, fi viidiyoo fe'uuf PIN galchi (durii: <code>1234</code>).</p>
+        <label for="pinInput">PIN</label>
+        <input id="pinInput" type="password" placeholder="1234" />
+        <div class="row">
+          <button type="button" onclick="unlockAdmin()">Bani</button>
+        </div>
+        <p id="pinMsg" class="msg err"></p>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;">
+            <h2 style="margin:0;">Qabxii Barataa Fe'i / Haaromsi</h2>
+            <button type="button" class="secondary" onclick="lockAdmin()">Cufi</button>
+          </div>
+          <label for="stCode">Koodii Barataa</label>
+          <input id="stCode" type="text" placeholder="BB-4821" />
+          <label for="stName">Maqaa Barataa</label>
+          <input id="stName" type="text" placeholder="Caaltuu Tolosaa" />
+          <label for="stGrade">Kutaa</label>
+          <select id="stGrade"></select>
+          <label for="stScores">Qabxii Gosa Barnootaa</label>
+          <input id="stScores" type="text" placeholder="Afaanii fi Qunnar Herreg-duree 20%:14" />
+          <label for="stComment">Yaada Barsiisaa</label>
+          <input id="stComment" type="text" placeholder="Baay'ee gaarii, itti fufi!" />
+          <div class="row">
+            <button type="button" class="green" onclick="saveStudent()">Qabxii Kuusi</button>
+          </div>
+          <p id="studentMsg" class="msg"></p>
+        </div>
+
+        <div class="card">
+          <h2>Barnoota Gabaabaa Fe'i</h2>
+          <label for="lsGrade">Kutaa</label>
+          <select id="lsGrade"></select>
+          <label for="lsSubject">Gosa Barnootaa</label>
+          <select id="lsSubject"></select>
+          <label for="lsTitle">Mata-duree</label>
+          <input id="lsTitle" type="text" placeholder="Qubee A–E" />
+          <label for="lsBody">Barruu Barnootaa</label>
+          <textarea id="lsBody" placeholder="Barnoota gabaabaa..."></textarea>
+          <div class="row">
+            <button type="button" onclick="saveLesson()">Barnoota Kuusi</button>
+          </div>
+          <p id="lessonMsg" class="msg"></p>
+        </div>
+
+        <div class="card">
+          <h2>Gaaffii (Quiz) Fe'i</h2>
+          <label for="qzGrade">Kutaa</label>
+          <select id="qzGrade"></select>
+          <label for="qzQuestion">Gaaffii</label>
+          <input id="qzQuestion" type="text" placeholder="2 + 3 meeqa?" />
+          <label for="qzOptions">Filannoowwan (sarara garagaraa ykn | adda baasi)</label>
+          <input id="qzOptions" type="text" placeholder="4 | 5 | 6" />
+          <label for="qzAnswer">Deebii Sirrii (0 irraa eegala: 0, 1, 2)</label>
+          <input id="qzAnswer" type="number" min="0" value="1" />
+          <div class="row">
+            <button type="button" onclick="saveQuiz()">Gaaffii Kuusi</button>
+          </div>
+          <p id="quizMsg" class="msg"></p>
+        </div>
+
+        <div class="card">
+          <h2>Viidiyoo Fe'i (YouTube URL ykn MP4 Link)</h2>
+          <label for="vdGrade">Kutaa</label>
+          <select id="vdGrade"></select>
+          <label for="vdTitle">Mata-duree Viidiyoo</label>
+          <input id="vdTitle" type="text" placeholder="Lakkoofsa 1–10 Barachuu" />
+          <label for="vdUrl">Liinkii Viidiyoo</label>
+          <input id="vdUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          <div class="row">
+            <button type="button" onclick="saveVideo()">Viidiyoo Kuusi</button>
+          </div>
+          <p id="videoMsg" class="msg"></p>
+        </div>
+
+        <div class="card">
+          <h2>JSON Import / Export</h2>
+          <textarea id="jsonBox"></textarea>
+          <div class="row">
+            <button type="button" class="secondary" onclick="exportJson()">JSON Export</button>
+            <button type="button" class="green" onclick="importJson()">JSON Import</button>
+          </div>
+          <p id="jsonMsg" class="msg"></p>
+        </div>
+
+        <div class="card">
+          <h2>PIN Jijjiiri</h2>
+          <label for="newPin">PIN Haaraa (4–16)</label>
+          <input id="newPin" type="password" />
+          <div class="row">
+            <button type="button" class="secondary" onclick="changePin()">PIN Jijjiiri</button>
+          </div>
+          <p id="pinChangeMsg" class="msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VIP -->
+    <section id="tab-vip">
+      <div class="card" id="vipBox">
+        <h2>VIP / Deeggarsa Kafaltii</h2>
+        <p class="muted">Qabxiin fi barnoonni bu'uuraa bilisa dha. Qormaata dabalataa, PDF guutuu ykn gorsa dhuunfaaf:</p>
+        <ul>
+          <li><strong>Ji'a 6:</strong> 500 ETB</li>
+          <li><strong>Waggaa 1:</strong> 800 ETB</li>
+          <li><strong>Telebirrii:</strong> <code>0984065802</code> (Maqaa: Daawit)</li>
+          <li><strong>CBE:</strong> <code>1000731749713</code> (Maqaa: Dawit Solomon Eshetu)</li>
+        </ul>
+        <div class="row">
+          <button type="button" onclick="copyPay('0984065802', 'Telebirrii')">Copy Telebirrii</button>
+          <button type="button" class="green" onclick="copyPay('1000731749713', 'CBE')">Copy CBE</button>
+        </div>
+        <p id="payMsg" class="msg"></p>
+
+        <div id="vipConfirmBox" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+          <h3>Mirkaneessa Kafaltii (Chaanaala VIP)</h3>
+          <p class="muted">
+            Kafaltii raawwachuun dura maqaa fi lakkoofsa akawuntii keenyaa
+            (<strong>Daawit</strong> / <code>0984065802</code> fi
+            <strong>Dawit Solomon Eshetu</strong> / <code>1000731749713</code>)
+            wal simuu isaa mirkaneeffadhaa.
+          </p>
+          <label for="vipPlan">Karoora Filadhu</label>
+          <select id="vipPlan">
+            <option value="Ji'a 6 (500 ETB)">Ji'a 6 — 500 ETB</option>
+            <option value="Waggaa 1 (800 ETB)">Waggaa 1 — 800 ETB</option>
+          </select>
+          <label for="vipMethod">Karaa Kafaltii</label>
+          <select id="vipMethod">
+            <option value="Telebirrii (0984065802 - Daawit)">Telebirrii (0984065802 - Daawit)</option>
+            <option value="CBE (1000731749713 - Dawit Solomon Eshetu)">CBE (1000731749713 - Dawit Solomon Eshetu)</option>
+          </select>
+          <label for="vipRef">Lakkoofsa Ragaa / Transaction ID (ykn Maqaa Kaffalaa)</label>
+          <input id="vipRef" type="text" placeholder="Fakkeenya: FT26362... ykn Maqaa keessan" />
+          <div class="row">
+            <button type="button" class="green" onclick="confirmVipPayment()">Kafaltii Mirkaneessi</button>
+          </div>
+          <div id="vipChannelReply" class="item-box hidden" style="background:#ecfdf5; border-color:#86efac;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button type="button" id="nav-lessons" class="active" onclick="switchTab('lessons')">Barnoota</button>
+    <button type="button" id="nav-quiz" onclick="switchTab('quiz')">Gaaffii</button>
+    <button type="button" id="nav-videos" onclick="switchTab('videos')">Viidiyoo</button>
+    <button type="button" id="nav-grades" onclick="switchTab('grades')">Qabxii</button>
+    <button type="button" id="nav-admin" onclick="switchTab('admin')">Fe'uu</button>
+    <button type="button" id="nav-vip" onclick="switchTab('vip')">VIP</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "dave_school_life_v2";
+    const SHEET_API_URL = ""; // Liinkii Apps Script Web App (.../exec) asitti galchi
+
+    const GRADES = ["KG-1", "KG-2", "KG-3", "Kutaa 1", "Kutaa 2", "Kutaa 3", "Kutaa 4", "Kutaa 5", "Kutaa 6", "Kutaa 7", "Kutaa 8"];
+    const SUBJECTS = ["Afaan Oromoo", "Amaariffa", "Ingiliffa", "Herrega", "Saayinsii Naannoo", "Og-Aartii & Hawaasummaa"];
+
+    const DEFAULT_STUDENTS = [
+      { code: "BB-4821", name: "Abdii Kamaal", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii, itti fufi!" },
+      { code: "BB-9104", name: "Absaariw Warquu", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii, itti fufi!" },
+      { code: "BB-3572", name: "Abuzar Huseen", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-7290", name: "Alamtsahaay Tarafa", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-1845", name: "Ameen Malkamqan", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-6391", name: "Amiir Huseen", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-2058", name: "Amiir Kamaal", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:0", comment: "Qabxii guutuu xumuri." },
+      { code: "BB-8413", name: "Antuu Muhaammad", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-5926", name: "Ayaantuu Ashannaafii", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-3167", name: "Basuufqaad Ashannaafii", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-7402", name: "Basuufqaad Malasa", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-9638", name: "Basuufqaad Zanaba", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-2714", name: "Batsalot Waganee", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:12", comment: "Jajjabeessaa dha." },
+      { code: "BB-6089", name: "Bontuu Baharaddiin", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-4351", name: "Fireehiwot Mibraatuu", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-8924", name: "Goosaa Darajjee", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-1593", name: "Iftuu H/adam", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-5470", name: "Iyyoob Asegid", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-7816", name: "Kaalid Muhaammad", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:0", comment: "Qabxii guutuu xumuri." },
+      { code: "BB-3942", name: "Kiyyaa Xilahun", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-6185", name: "Lidiyaa Hayiluu", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-2409", name: "Maskaram Birhaanuu", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-8537", name: "Qaalkidaan Asegid", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-4612", name: "Muraad Abduraahimaan", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-9275", name: "Musee Darajjee", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:0", comment: "Qabxii guutuu xumuri." },
+      { code: "BB-5194", name: "Muzammil Tiroo", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-8362", name: "Naaol Efreem", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-2947", name: "Niqoodimos Tarafa", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-6418", name: "Nitsuh Malaakuu", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-9035", name: "Qaalkidaan Taadee", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-1479", name: "Qananisaa Abbaay", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-7623", name: "Qananisaa Goosaa", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-3850", name: "Ramadaan Abdulwaddud", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-5209", name: "Rayyaan Amiin", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-8741", name: "Seenaa Balaachaw", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:12", comment: "Jajjabeessaa dha." },
+      { code: "BB-4196", name: "Siifan Bakar", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-6832", name: "Simoon Haajing", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:11", comment: "Carraaqqii gaarii." },
+      { code: "BB-2385", name: "Sufiyaan Mahaammad", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-9517", name: "Sumayyas M/Amiin", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-1604", name: "Tasfuu Yohaannis", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:12", comment: "Jajjabeessaa dha." },
+      { code: "BB-7948", name: "Tiringoo Faqaaduu", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:12", comment: "Jajjabeessaa dha." },
+      { code: "BB-3271", name: "Uzefaa Umar", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-6590", name: "Waganee Tashooma", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:12", comment: "Jajjabeessaa dha." },
+      { code: "BB-8025", name: "Yaabeets Taakkala", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-4763", name: "Yarosan Taganee", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:13", comment: "Gaarii dha!" },
+      { code: "BB-9318", name: "Yohaannis Alamayahu", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:12", comment: "Jajjabeessaa dha." },
+      { code: "BB-1952", name: "Yohaannis Birhaanuu", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:0", comment: "Qabxii guutuu xumuri." },
+      { code: "BB-5846", name: "Yohaannis Kabbaba", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-7139", name: "Yohaannis Miliyoon", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" },
+      { code: "BB-3680", name: "Zaakiir Mahaammad", grade: "KG-3", scores: "Afaanii fi Qunnar Herreg-duree 20%:14", comment: "Baay'ee gaarii!" }
+    ];
+
+    const DEFAULT_LESSONS = [
+      { grade: "KG-3", subject: "Afaan Oromoo", title: "Qubee A–E fi Sagalee Isaanii", body: "A (Adaama), B (Bishooftuu), C (Caaltuu), D (Daawit), E (Eebba). Shaakala: maqaa qubee A fi B jalqaban lama barreessi." },
+      { grade: "KG-3", subject: "Herrega", title: "Lakkoofsa 1–10 Lakkaa'uu", body: "1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Shaakala: quba harka kee lakkaa'i." }
+    ];
+
+    const DEFAULT_QUIZZES = [
+      { grade: "KG-3", question: "Qubee 'B' jalqaba maqaa kamii ti?", options: ["Adaama", "Bishooftuu", "Eebba"], answer: 1 },
+      { grade: "KG-3", question: "3 + 2 meeqa?", options: ["4", "5", "6"], answer: 1 }
+    ];
+
+    const DEFAULT_VIDEOS = [
+      { grade: "KG-3", title: "Barnoota Bu'uuraa KG-3 (Fakkeenya)", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" }
+    ];
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            pin: p.pin || "1234",
+            students: Array.isArray(p.students) && p.students.length ? p.students : DEFAULT_STUDENTS,
+            lessons: Array.isArray(p.lessons) && p.lessons.length ? p.lessons : DEFAULT_LESSONS,
+            quizzes: Array.isArray(p.quizzes) && p.quizzes.length ? p.quizzes : DEFAULT_QUIZZES,
+            videos: Array.isArray(p.videos) && p.videos.length ? p.videos : DEFAULT_VIDEOS
+          };
+        }
+      } catch (e) {}
+      return { pin: "1234", students: DEFAULT_STUDENTS, lessons: DEFAULT_LESSONS, quizzes: DEFAULT_QUIZZES, videos: DEFAULT_VIDEOS };
+    }
+
+    let appData = loadData();
+    function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function toEmbedUrl(url) {
+      const u = String(url || "").trim();
+      const ytMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return "https://www.youtube.com/embed/" + ytMatch[1];
+      return u;
+    }
+
+    function initSelects() {
+      const fill = (id, arr) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = arr.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+      };
+      ["lsFilterGrade", "qzFilterGrade", "vdFilterGrade", "stGrade", "lsGrade", "qzGrade", "vdGrade"].forEach(id => fill(id, GRADES));
+      ["lsFilterGrade", "qzFilterGrade", "vdFilterGrade", "stGrade", "lsGrade", "qzGrade", "vdGrade"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "KG-3";
+      });
+      fill("lsFilterSubject", SUBJECTS);
+      fill("lsSubject", SUBJECTS);
+    }
+
+    function switchTab(name) {
+      ["lessons", "quiz", "videos", "grades", "admin", "vip"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("active", t === name);
+        document.getElementById("nav-" + t).classList.toggle("active", t === name);
+      });
+      if (name === "lessons") renderLessons();
+      if (name === "quiz") renderQuiz();
+      if (name === "videos") renderVideos();
+      if (name === "grades") renderStudents();
+    }
+
+    function renderLessons() {
+      const g = document.getElementById("lsFilterGrade").value;
+      const s = document.getElementById("lsFilterSubject").value;
+      const list = appData.lessons.filter(x => x.grade === g && x.subject === s);
+      const box = document.getElementById("lessonsList");
+      if (!list.length) {
+        box.innerHTML = `<p class="muted" style="margin-top:12px;">Kutaa fi gosa barnootaa kanaaf barnoonni hin fe'amne.</p>`;
+        return;
+      }
+      box.innerHTML = list.map(l => `
+        <div class="item-box">
+          <strong>${escapeHtml(l.title)}</strong> <span class="muted">(${escapeHtml(l.grade)} • ${escapeHtml(l.subject)})</span>
+          <p style="margin:8px 0 0; white-space:pre-line;">${escapeHtml(l.body)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderQuiz() {
+      const g = document.getElementById("qzFilterGrade").value;
+      const list = appData.quizzes.filter(x => x.grade === g);
+      const box = document.getElementById("quizList");
+      document.getElementById("quizResult").textContent = "";
+      if (!list.length) {
+        box.innerHTML = `<p class="muted" style="margin-top:12px;">Kutaa kanaaf gaaffiin hin fe'amne.</p>`;
+        return;
+      }
+      box.innerHTML = list.map((q, idx) => `
+        <div class="item-box">
+          <strong>${idx + 1}. ${escapeHtml(q.question)}</strong>
+          ${q.options.map((opt, oi) => `
+            <label class="option-label">
+              <input type="radio" name="qz_${g}_${idx}" value="${oi}" />
+              <span>${escapeHtml(opt)}</span>
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function gradeQuiz() {
+      const g = document.getElementById("qzFilterGrade").value;
+      const list = appData.quizzes.filter(x => x.grade === g);
+      if (!list.length) return;
+      let score = 0;
+      list.forEach((q, idx) => {
+        const sel = document.querySelector(`input[name="qz_${g}_${idx}"]:checked`);
+        if (sel && Number(sel.value) === Number(q.answer)) score++;
+      });
+      document.getElementById("quizResult").textContent = `Qabxii kee: ${score} / ${list.length}`;
+    }
+
+    function resetQuiz() { renderQuiz(); }
+
+    function renderVideos() {
+      const g = document.getElementById("vdFilterGrade").value;
+      const list = appData.videos.filter(x => x.grade === g);
+      const box = document.getElementById("videosList");
+      if (!list.length) {
+        box.innerHTML = `<p class="muted" style="margin-top:12px;">Kutaa kanaaf viidiyoon hin fe'amne.</p>`;
+        return;
+      }
+      box.innerHTML = list.map(v => {
+        const src = toEmbedUrl(v.url);
+        const isDirect = /\.(mp4|webm|ogg)(\?|$)/i.test(v.url);
+        const media = isDirect
+          ? `<video class="video-frame" controls src="${escapeHtml(v.url)}"></video>`
+          : `<iframe class="video-frame" src="${escapeHtml(src)}" allowfullscreen></iframe>`;
+        return `
+          <div class="item-box">
+            <strong>${escapeHtml(v.title)}</strong> <span class="muted">(${escapeHtml(v.grade)})</span>
+            ${media}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStudents() {
+      const q = (document.getElementById("searchCode").value || "").trim().toLowerCase();
+      const box = document.getElementById("studentsList");
+      const matches = appData.students.filter(st =>
+        String(st.code || "").toLowerCase().includes(q) ||
+        String(st.name || "").toLowerCase().includes(q)
+      );
+      if (!matches.length) {
+        box.innerHTML = `<p class="muted" style="margin-top:12px;">Barataan koodii ykn maqaa kanaan argame hin jiru.</p>`;
+        return;
+      }
+      box.innerHTML = matches.map(st => `
+        <div class="item-box">
+          <div><strong>${escapeHtml(st.name)}</strong> — <code>${escapeHtml(st.code)}</code> <span class="muted">(${escapeHtml(st.grade || "KG-3")})</span></div>
+          <div style="margin-top:6px;"><strong>Qabxii:</strong> ${escapeHtml(st.scores || "—")}</div>
+          <div class="muted" style="margin-top:4px;"><strong>Yaada:</strong> ${escapeHtml(st.comment || "—")}</div>
+        </div>
+      `).join("");
+    }
+
+    function unlockAdmin() {
+      if (document.getElementById("pinInput").value.trim() === appData.pin) {
+        document.getElementById("pinGate").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        document.getElementById("pinMsg").textContent = "";
+      } else {
+        document.getElementById("pinMsg").textContent = "PIN dogoggora dha.";
+      }
+    }
+
+    function lockAdmin() {
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("pinGate").classList.remove("hidden");
+      document.getElementById("pinInput").value = "";
+    }
+
+    function saveStudent() {
+      const code = document.getElementById("stCode").value.trim();
+      const name = document.getElementById("stName").value.trim();
+      const grade = document.getElementById("stGrade").value;
+      const scores = document.getElementById("stScores").value.trim();
+      const comment = document.getElementById("stComment").value.trim();
+      const msg = document.getElementById("studentMsg");
+      if (!code || !name) { msg.className = "msg err"; msg.textContent = "Koodii fi maqaa galchi."; return; }
+      const idx = appData.students.findIndex(s => String(s.code).toLowerCase() === code.toLowerCase());
+      const entry = { code, name, grade, scores, comment };
+      if (idx >= 0) appData.students[idx] = entry; else appData.students.push(entry);
+      saveData(); msg.className = "msg"; msg.textContent = "Kuufameera!"; renderStudents();
+    }
+
+    function saveLesson() {
+      const grade = document.getElementById("lsGrade").value;
+      const subject = document.getElementById("lsSubject").value;
+      const title = document.getElementById("lsTitle").value.trim();
+      const body = document.getElementById("lsBody").value.trim();
+      const msg = document.getElementById("lessonMsg");
+      if (!title || !body) { msg.className = "msg err"; msg.textContent = "Mata-duree fi barnoota galchi."; return; }
+      appData.lessons.unshift({ grade, subject, title, body });
+      saveData(); msg.className = "msg"; msg.textContent = "Barnoonni kuufameera!"; renderLessons();
+    }
+
+    function saveQuiz() {
+      const grade = document.getElementById("qzGrade").value;
+      const question = document.getElementById("qzQuestion").value.trim();
+      const options = document.getElementById("qzOptions").value.split(/\n|\|/).map(s => s.trim()).filter(Boolean);
+      const answer = Number(document.getElementById("qzAnswer").value || 0);
+      const msg = document.getElementById("quizMsg");
+      if (!question || options.length < 2) { msg.className = "msg err"; msg.textContent = "Gaaffii fi filannoo 2+ galchi."; return; }
+      appData.quizzes.unshift({ grade, question, options, answer });
+      saveData(); msg.className = "msg"; msg.textContent = "Gaaffiin kuufameera!"; renderQuiz();
+    }
+
+    function saveVideo() {
+      const grade = document.getElementById("vdGrade").value;
+      const title = document.getElementById("vdTitle").value.trim();
+      const url = document.getElementById("vdUrl").value.trim();
+      const msg = document.getElementById("videoMsg");
+      if (!title || !url) { msg.className = "msg err"; msg.textContent = "Mata-duree fi liinkii galchi."; return; }
+      appData.videos.unshift({ grade, title, url });
+      saveData(); msg.className = "msg"; msg.textContent = "Viidiyoon kuufameera!"; renderVideos();
+    }
+
+    function exportJson() {
+      document.getElementById("jsonBox").value = JSON.stringify(appData.students, null, 2);
+      document.getElementById("jsonMsg").textContent = "JSON baafameera.";
+    }
+
+    function importJson() {
+      const msg = document.getElementById("jsonMsg");
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonBox").value);
+        if (!Array.isArray(parsed)) throw new Error("Array ta'uu qaba");
+        appData.students = parsed; saveData();
+        msg.className = "msg"; msg.textContent = "Barattoonni " + parsed.length + " galaniiru!"; renderStudents();
+      } catch (e) { msg.className = "msg err"; msg.textContent = "JSON sirrii miti: " + e.message; }
+    }
+
+    function changePin() {
+      const p = document.getElementById("newPin").value.trim();
+      const msg = document.getElementById("pinChangeMsg");
+      if (p.length < 4 || p.length > 16) { msg.className = "msg err"; msg.textContent = "PIN 4–16 gidduu haa ta'u."; return; }
+      appData.pin = p; saveData(); document.getElementById("newPin").value = "";
+      msg.className = "msg"; msg.textContent = "PIN jijjiirameera!";
+    }
+
+    function copyPay(val, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).catch(() => {});
+      const el = document.getElementById("payMsg");
+      if (el) el.textContent = label + " (" + val + ") copy ta'eera.";
+    }
+
+    function confirmVipPayment() {
+      const plan = document.getElementById("vipPlan").value;
+      const method = document.getElementById("vipMethod").value;
+      const ref = document.getElementById("vipRef").value.trim();
+      const box = document.getElementById("vipChannelReply");
+      if (!ref) {
+        box.className = "item-box"; box.style.background = "#fef2f2"; box.style.borderColor = "#fca5a5";
+        box.innerHTML = `<strong style="color:#b91c1c;">Maaloo lakkoofsa ragaa (Transaction ID) ykn maqaa kaffalaa galchaa.</strong>`;
+        return;
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem("dave_vip_claims") || "[]");
+        saved.unshift({ plan, method, ref, date: new Date().toISOString() });
+        localStorage.setItem("dave_vip_claims", JSON.stringify(saved));
+      } catch (e) {}
+      box.className = "item-box"; box.style.background = "#ecfdf5"; box.style.borderColor = "#86efac";
+      box.innerHTML = `
+        <div style="color:#15803d; font-weight:700;">Baga gamtan! Kafaltii haala gaariin raawwattanii jirtu.</div>
+        <div class="muted" style="margin-top:6px;">
+          Karoora: <strong>${escapeHtml(plan)}</strong><br/>
+          Karaa: <strong>${escapeHtml(method)}</strong><br/>
+          Ragaa: <code>${escapeHtml(ref)}</code>
+        </div>
+      `;
+    }
+
+    async function syncGradesFromSheet() {
+      const status = document.getElementById("syncStatus");
+      if (!SHEET_API_URL) { status.textContent = "Data keessaa (default) argamaa jira."; return; }
+      try {
+        status.textContent = "Wal qabsiisaa jira...";
+        const res = await fetch(SHEET_API_URL);
+        const rows = await res.json();
+        if (!Array.isArray(rows) || !rows.length) { status.textContent = "Sheet keessa data hin jiru."; return; }
+        appData.students = rows; saveData(); renderStudents();
+        status.textContent = "Sheet waliin wal qabateera (" + rows.length + ").";
+      } catch (err) { status.textContent = "Sync hin dandeenye."; }
+    }
+
+    initSelects();
+    renderLessons();
+    renderQuiz();
+    renderVideos();
+    renderStudents();
+    syncGradesFromSheet();
+  </script>
+</body>
+</html>
